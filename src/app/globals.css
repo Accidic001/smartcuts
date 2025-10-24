@@ -1,26 +1,109 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0f1724;
+  --muted: #94a3b8;
+  --brand: #b88a2f;
+  --text: #f1f5f9;
+  --border: #334155;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.light {
+  --bg: #f8fafc;
+  --muted: #475569;
+  --brand: #b88a2f;
+  --text: #0f172a;
+  --border: #cbd5e1;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* Force ALL elements to use CSS variables */
+* {
+  color: inherit;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Utility classes */
+.text-brand {
+  color: var(--brand) !important;
+}
+
+.bg-brand {
+  background-color: var(--brand) !important;
+}
+
+.border-brand {
+  border-color: var(--brand) !important;
+}
+
+/* Ensure text colors use CSS variables */
+.text-white {
+  color: var(--text) !important;
+}
+
+.text-gray-200,
+.text-gray-300,
+.text-gray-400,
+.text-gray-500 {
+  color: var(--muted) !important;
+}
+
+/* Ensure backgrounds use CSS variables */
+.bg-black,
+.bg-gray-900,
+.bg-gray-800 {
+  background-color: var(--bg) !important;
+}
+
+/* Semi-transparent backgrounds */
+.bg-white\/5 {
+  background-color: rgb(from var(--text) r g b / 0.05) !important;
+}
+
+.bg-white\/10 {
+  background-color: rgb(from var(--text) r g b / 0.1) !important;
+}
+
+.bg-white\/20 {
+  background-color: rgb(from var(--text) r g b / 0.2) !important;
+}
+
+/* Borders */
+.border-white\/10 {
+  border-color: rgb(from var(--text) r g b / 0.1) !important;
+}
+
+.border-white\/30 {
+  border-color: rgb(from var(--text) r g b / 0.3) !important;
+}
+
+.border-gray-800 {
+  border-color: var(--border) !important;
+}
+
+/* Gradients */
+.from-black {
+  --tw-gradient-from: var(--bg) !important;
+}
+
+.to-gray-900 {
+  --tw-gradient-to: var(--bg) !important;
+}
+
+.to-black\/30 {
+  --tw-gradient-to: rgb(from var(--bg) r g b / 0.3) !important;
 }
